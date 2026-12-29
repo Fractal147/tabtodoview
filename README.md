@@ -47,7 +47,7 @@ becomes after sorting
     		Example subsubtask 1bd
     	(F) Example subtask 1c
         Example subtask 1a
-        Not done subtask 3a
+    Not done subtask 3a
 
 
 ## Extra tags
@@ -55,6 +55,7 @@ becomes after sorting
 - +inperson is added to a shortlist, for planning which work needs physical presense
 - due:yyyy-mm-dd is used as the due date sort key
 - 'x' at the start of the line (standard for done tasks) means it will not be output
+- Open subtasks are shown under the nearest visible parent, or at the top level when all parents are done.
 - n or 'x n' at start of line counts the task and subtasks as a note
 - - notes and their subtasks are not written out in the end file.
 - - Use as a more correct way of adding notes to the todo list.

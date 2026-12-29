@@ -276,6 +276,10 @@ def read_in(in_file_handle):
         thisLineDict['indentlevel'] = lineIndentLevel
         #store parent relation
         thisLineDict['parentDict'] = parent_dict
+        # Hidden completed tasks should not add indentation to their open children.
+        hidden = parent_dict.get('hidden_parents', 0) + parent_dict.get('isdone', 0)
+        thisLineDict['hidden_parents'] = hidden
+        thisLineDict['display_text'] = line[hidden:]
         #add this line to approprite list.
         parent_dict['subslist'].append( thisLineDict)
         
@@ -367,9 +371,6 @@ def recursive_write(a_list_of_dicts, line_num_digits = 0):
     #for every dict that has the subslist
     ##line_num_digits - number of digits to pad line numbers to. If 0, then don't print them.
     for d in a_list_of_dicts:
-        ##At present it will write all lines that are not done
-        # If a task above is complete, but subtasks not, they'll still be written
-        # but orphaned, though in the right place
         if not('isdone' in d):
             if not('iswhitespace' in d):
                 if not('isnote' in d):
@@ -381,7 +382,7 @@ def recursive_write(a_list_of_dicts, line_num_digits = 0):
                         if (line_num_digits):
                             f_out.write(str(d['linenumber']).zfill(line_num_digits))
                             f_out.write(" ")
-                        f_out.write(d['text'])
+                        f_out.write(d['display_text'])
                                 
         if 'subslist' in d:
             recursive_write(d['subslist'], line_num_digits)
@@ -479,7 +480,7 @@ def print_over_due_top_n_list(number_of_oldest_tasks):
                         f_out.write(" ")
                     #else:
                     #f_out.write("\t")
-                    f_out.write(d2['text'])
+                    f_out.write(d2['display_text'])
         f_out.write("\n")
     f_out.write("\n")
     return
@@ -555,7 +556,7 @@ def print_due_recently_list(days_back,days_forwards, count_weekdays_only  = Fals
                     f_out.write(" ")
                 #else:
                 #f_out.write("\t")
-                f_out.write(d2['text'])
+                f_out.write(d2['display_text'])
         f_out.write("\n")
     f_out.write("\n")
 
